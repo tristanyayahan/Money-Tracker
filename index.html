@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple and comprehensive money tracker app to manage your income and expenses">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta property="og:title" content="Money Tracker App">
+    <meta property="og:description" content="Track your income and expenses with ease">
+    <meta property="og:type" content="website">
+    <title>Money Tracker - Manage Your Finances</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%231a1a1a' width='192' height='192'/><text x='50%' y='50%' font-size='120' fill='%2300ff00' text-anchor='middle' dy='.3em' font-weight='bold'>$</text></svg>">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header" role="banner">
+            <h1 class="app-title">Money Tracker</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content" role="main">
+            <!-- Balance Display Section -->
+            <section class="balance-section" aria-labelledby="balance-title">
+                <h2 id="balance-title" class="balance-label">Current Balance</h2>
+                <div class="balance-display">
+                    <span class="currency-symbol">₱</span>
+                    <span class="balance-amount" id="balanceAmount">0.00</span>
+                </div>
+                <p class="balance-info">Total amount tracked in your account</p>
+            </section>
+
+            <!-- Action Buttons Layer 1 -->
+            <section class="actions-layer-1" aria-labelledby="actions-title">
+                <h2 id="actions-title" class="sr-only">Transaction Actions</h2>
+                <button class="action-btn btn-income" id="addIncomeBtn" aria-label="Add income transaction">
+                    <span class="btn-icon">📈</span>
+                    <span class="btn-text">Add Income</span>
+                </button>
+                <button class="action-btn btn-expense" id="addExpenseBtn" aria-label="Add expense transaction">
+                    <span class="btn-icon">📉</span>
+                    <span class="btn-text">Add Expense</span>
+                </button>
+            </section>
+
+            <!-- Action Buttons Layer 2 -->
+            <section class="actions-layer-2">
+                <button class="action-btn btn-history" id="viewHistoryBtn" aria-label="View transaction history">
+                    <span class="btn-icon">📋</span>
+                    <span class="btn-text">Transaction History</span>
+                </button>
+            </section>
+
+            <!-- Quick Stats -->
+            <section class="quick-stats" aria-labelledby="stats-title">
+                <h2 id="stats-title" class="sr-only">Quick Statistics</h2>
+                <div class="stat-card income-stat">
+                    <span class="stat-label">Total Income</span>
+                    <span class="stat-value income-color" id="totalIncome">₱0.00</span>
+                </div>
+                <div class="stat-card expense-stat">
+                    <span class="stat-label">Total Expenses</span>
+                    <span class="stat-value expense-color" id="totalExpense">₱0.00</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal for Transaction Input -->
+        <div id="transactionModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Add Transaction</h2>
+                    <button class="close-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
+                </div>
+                <form id="transactionForm" class="transaction-form" novalidate>
+                    <div class="form-group">
+                        <label for="amount">Amount (₱)</label>
+                        <input type="number" id="amount" name="amount" placeholder="Enter amount" min="0" step="0.01" required>
+                        <span class="error-message" id="amountError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" name="description" placeholder="e.g., Salary, Groceries, Coffee" required>
+                        <span class="error-message" id="descriptionError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionMode">Mode of Transaction</label>
+                        <select id="transactionMode" name="mode" required aria-label="Select transaction mode">
+                            <option value="">-- Select Mode --</option>
+                            <option value="cash">Physical Cash</option>
+                            <option value="gcash">GCash</option>
+                        </select>
+                        <span class="error-message" id="modeError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionDate">Date & Time</label>
+                        <input type="datetime-local" id="transactionDate" name="datetime" required>
+                        <span class="error-message" id="dateError"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn-submit" id="submitBtn">Add Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator" aria-hidden="true" role="status">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification" role="alert" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/app.js"></script>
+    
+    <!-- Service Worker Registration for PWA Support -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registered:', registration);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
